@@ -76,7 +76,7 @@ public class AuthController(
     }
 
     [HttpPost("refresh")]
-    [Authorize]
+    [AllowAnonymous]
     [ProducesResponseType<RefreshResult>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Refresh([FromHeader(Name = "RefreshToken")] string refreshToken, CancellationToken cancellationToken)
