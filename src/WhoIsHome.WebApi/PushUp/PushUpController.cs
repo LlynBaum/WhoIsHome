@@ -30,7 +30,8 @@ public class PushUpController(
 
         return Ok(new PushUpSettingsResponse(
             settings?.Enabled ?? false,
-            settings?.LanguageCode?.Name));
+            settings?.LanguageCode?.Name,
+            settings is not null));
     }
 
     [HttpPost]
@@ -90,6 +91,6 @@ public class PushUpController(
     }
 
     // ReSharper disable NotAccessedPositionalProperty.Local
-    private record PushUpSettingsResponse(bool Enabled, string? LanguageCode);
+    private record PushUpSettingsResponse(bool Enabled, string? LanguageCode, bool IsConfigured);
     // ReSharper restore NotAccessedPositionalProperty.Local
 }
