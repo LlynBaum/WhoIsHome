@@ -20,6 +20,19 @@ public class PushUpController(
     ILogger<PushUpController> logger) 
     : Controller
 {
+    [HttpGet]
+    [ProducesResponseType<PushUpSettingsResponse>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Get(CancellationToken cancellationToken)
+    {
+        var settings = await context.PushUpSettings
+            .AsNoTracking()
+            .SingleOrDefaultAsync(s => s.UserId == userContextProvider.UserId, cancellationToken);
+
+        return Ok(new PushUpSettingsResponse(
+            settings?.Enabled ?? true,
+            settings?.LanguageCode?.Name));
+    }
+
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType<ErrorResponse>(StatusCodes.Status400BadRequest)]
@@ -36,7 +49,7 @@ public class PushUpController(
         {
             settings.Token = pushUpSettings.Token;
             settings.Enabled = pushUpSettings.Enable ?? settings.Enabled;
-            settings.LanguageCode = language;
+            settings.LanguageCode = language ?? settings.LanguageCode;
             context.PushUpSettings.Update(settings);
         }
         else
@@ -75,4 +88,8 @@ public class PushUpController(
             return false;
         }
     }
+
+    // ReSharper disable NotAccessedPositionalProperty.Local
+    private record PushUpSettingsResponse(bool Enabled, string? LanguageCode);
+    // ReSharper restore NotAccessedPositionalProperty.Local
 }
