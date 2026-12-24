@@ -29,7 +29,7 @@ public class PushUpController(
             .SingleOrDefaultAsync(s => s.UserId == userContextProvider.UserId, cancellationToken);
 
         return Ok(new PushUpSettingsResponse(
-            settings?.Enabled ?? true,
+            settings?.Enabled ?? false,
             settings?.LanguageCode?.Name));
     }
 
@@ -56,7 +56,7 @@ public class PushUpController(
         {
             var newSettings = new PushUpSettings
             {
-                Enabled = pushUpSettings.Enable ?? true,
+                Enabled = pushUpSettings.Enable ?? false,
                 UserId = userContextProvider.UserId,
                 Token = pushUpSettings.Token,
                 LanguageCode = language
